@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import jsPDF from "jspdf";
-import html2canvas from "html2canvas";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { DownloadCloud, Printer, Eye } from "lucide-react";
 import ResellerInvoiceTemplate from "./ResellerInvoiceTemplate";
 import { Button } from "@/components/ui/button";
@@ -13,6 +12,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { toast } from "react-hot-toast";
+import { generateInvoicePdf, printInvoiceElement } from "@/lib/invoice-export";
 import type { ResellerBill } from "@/types";
 
 export default function ResellerInvoiceDownloader({
@@ -24,6 +24,11 @@ export default function ResellerInvoiceDownloader({
   const modalInvoiceRef = useRef<HTMLDivElement>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleDownload = async () => {
     const targetElement = modalInvoiceRef.current || invoiceRef.current;
@@ -33,28 +38,10 @@ export default function ResellerInvoiceDownloader({
     const toastId = toast.loading("Generating Reseller PDF invoice...");
 
     try {
-      const canvas = await html2canvas(targetElement, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: "#ffffff",
-        logging: false,
-      });
-
-      const imgData = canvas.toDataURL("image/png");
-      const pdf = new jsPDF("p", "mm", "a4");
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const imgHeight = (canvas.height * pageWidth) / canvas.width;
-
-      pdf.addImage(
-        imgData,
-        "PNG",
-        0,
-        0,
-        pageWidth,
-        Math.min(imgHeight, pageHeight)
+      await generateInvoicePdf(
+        targetElement,
+        `reseller_invoice_${bill.invoiceNumber}.pdf`
       );
-      pdf.save(`reseller_invoice_${bill.invoiceNumber}.pdf`);
       toast.success("Reseller invoice downloaded", { id: toastId });
     } catch (err) {
       console.error("PDF generation failed:", err);
@@ -68,56 +55,24 @@ export default function ResellerInvoiceDownloader({
     const targetElement = modalInvoiceRef.current || invoiceRef.current;
     if (!targetElement) return;
 
-    const printContent = targetElement.outerHTML;
-    const printWindow = window.open("", "_blank");
-    if (!printWindow) return;
-
-    printWindow.document.write(`
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>Reseller Invoice - ${bill.invoiceNumber}</title>
-          <style>
-            @page {
-              size: A4 portrait;
-              margin: 0;
-            }
-            html, body {
-              margin: 0;
-              padding: 0;
-              background: #ffffff;
-              -webkit-print-color-adjust: exact !important;
-              print-color-adjust: exact !important;
-            }
-            * {
-              -webkit-print-color-adjust: exact !important;
-              print-color-adjust: exact !important;
-              box-sizing: border-box;
-            }
-          </style>
-        </head>
-        <body>
-          ${printContent}
-          <script>
-            window.onload = function() {
-              window.print();
-              window.onafterprint = function() { window.close(); };
-            };
-          </script>
-        </body>
-      </html>
-    `);
-    printWindow.document.close();
+    printInvoiceElement(
+      targetElement,
+      `Reseller Invoice - ${bill.invoiceNumber}`
+    );
   };
 
   return (
     <div className="flex items-center gap-1">
-      {/* Offscreen element for generating PDF/Print when modal is closed */}
-      <div className="fixed left-[-9999px] top-0 pointer-events-none">
-        <div ref={invoiceRef}>
-          <ResellerInvoiceTemplate bill={bill} />
-        </div>
-      </div>
+      {/* Offscreen element rendered in document.body so table cell text-align/nowrap never leak in */}
+      {mounted &&
+        createPortal(
+          <div className="fixed left-[-9999px] top-0 pointer-events-none text-left whitespace-normal">
+            <div ref={invoiceRef}>
+              <ResellerInvoiceTemplate bill={bill} />
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* Preview Dialog */}
       <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>

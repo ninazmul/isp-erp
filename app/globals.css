@@ -108,6 +108,12 @@ body {
     hue-rotate(32deg) brightness(98%) contrast(92%);
 }
 
+/* Keep html2canvas FontMetrics spacer image inline so Tailwind Preflight's img { display: block } doesn't shift text downward */
+img[src^="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP"] {
+  display: inline !important;
+  vertical-align: baseline !important;
+}
+
 /* ========================================== TAILWIND STYLES */
 @layer utilities {
   

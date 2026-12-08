@@ -17,6 +17,7 @@ export default function InvoiceTemplate({ bill }: InvoiceTemplateProps) {
 
     return (
         <div
+            className="invoice-page"
             style={{
                 width: "210mm",
                 minHeight: "297mm",
@@ -30,6 +31,9 @@ export default function InvoiceTemplate({ bill }: InvoiceTemplateProps) {
                 justifyContent: "space-between",
                 fontSize: "11px",
                 lineHeight: "1.5",
+                textAlign: "left",
+                whiteSpace: "normal",
+                overflowWrap: "break-word",
             }}
         >
             <div>
@@ -44,7 +48,7 @@ export default function InvoiceTemplate({ bill }: InvoiceTemplateProps) {
                         marginBottom: "14px",
                     }}
                 >
-                    <div>
+                    <div style={{ flex: 1, paddingRight: "16px", textAlign: "left" }}>
                         <div
                             style={{
                                 fontSize: "22px",
@@ -81,7 +85,7 @@ export default function InvoiceTemplate({ bill }: InvoiceTemplateProps) {
                         </div>
                     </div>
 
-                    <div style={{ textAlign: "right" }}>
+                    <div style={{ textAlign: "right", flexShrink: 0 }}>
                         <div
                             style={{
                                 fontSize: "18px",
@@ -105,17 +109,17 @@ export default function InvoiceTemplate({ bill }: InvoiceTemplateProps) {
                         </div>
                         <div
                             style={{
-                                display: "inline-flex",
-                                alignItems: "center",
-                                justifyContent: "center",
+                                display: "inline-block",
                                 marginTop: "6px",
-                                padding: "2px 10px",
+                                padding: "4px 10px",
                                 border: "1.5px solid #000000",
                                 fontSize: "10px",
-                                lineHeight: "1.2",
+                                lineHeight: "1",
                                 fontWeight: "700",
                                 letterSpacing: "1px",
                                 textTransform: "uppercase",
+                                textAlign: "center",
+                                verticalAlign: "middle",
                                 backgroundColor: isPaid ? "#000000" : "#ffffff",
                                 color: isPaid ? "#ffffff" : "#000000",
                             }}
@@ -139,6 +143,8 @@ export default function InvoiceTemplate({ bill }: InvoiceTemplateProps) {
                         style={{
                             border: "1px solid #cccccc",
                             padding: "10px 12px",
+                            textAlign: "left",
+                            overflowWrap: "break-word",
                         }}
                     >
                         <div
@@ -242,24 +248,23 @@ export default function InvoiceTemplate({ bill }: InvoiceTemplateProps) {
                 <table
                     style={{
                         width: "100%",
-                        borderCollapse: "collapse",
+                        tableLayout: "fixed",
+                        borderCollapse: "separate",
+                        borderSpacing: 0,
                         marginBottom: "14px",
                         border: "1px solid #000000",
                     }}
                 >
                     <thead>
-                        <tr
-                            style={{
-                                backgroundColor: "#000000",
-                                color: "#ffffff",
-                            }}
-                        >
+                        <tr>
                             <th
                                 style={{
-                                    padding: "8px 10px",
+                                    backgroundColor: "#000000",
+                                    color: "#ffffff",
+                                    padding: "9px 10px",
                                     textAlign: "left",
                                     fontSize: "9px",
-                                    lineHeight: "1",
+                                    lineHeight: "1.3",
                                     fontWeight: "700",
                                     textTransform: "uppercase",
                                     letterSpacing: "0.8px",
@@ -270,10 +275,12 @@ export default function InvoiceTemplate({ bill }: InvoiceTemplateProps) {
                             </th>
                             <th
                                 style={{
-                                    padding: "8px 10px",
+                                    backgroundColor: "#000000",
+                                    color: "#ffffff",
+                                    padding: "9px 10px",
                                     textAlign: "center",
                                     fontSize: "9px",
-                                    lineHeight: "1",
+                                    lineHeight: "1.3",
                                     fontWeight: "700",
                                     textTransform: "uppercase",
                                     letterSpacing: "0.8px",
@@ -285,10 +292,12 @@ export default function InvoiceTemplate({ bill }: InvoiceTemplateProps) {
                             </th>
                             <th
                                 style={{
-                                    padding: "8px 10px",
+                                    backgroundColor: "#000000",
+                                    color: "#ffffff",
+                                    padding: "9px 10px",
                                     textAlign: "center",
                                     fontSize: "9px",
-                                    lineHeight: "1",
+                                    lineHeight: "1.3",
                                     fontWeight: "700",
                                     textTransform: "uppercase",
                                     letterSpacing: "0.8px",
@@ -300,10 +309,12 @@ export default function InvoiceTemplate({ bill }: InvoiceTemplateProps) {
                             </th>
                             <th
                                 style={{
-                                    padding: "8px 10px",
+                                    backgroundColor: "#000000",
+                                    color: "#ffffff",
+                                    padding: "9px 10px",
                                     textAlign: "right",
                                     fontSize: "9px",
-                                    lineHeight: "1",
+                                    lineHeight: "1.3",
                                     fontWeight: "700",
                                     textTransform: "uppercase",
                                     letterSpacing: "0.8px",
@@ -316,8 +327,8 @@ export default function InvoiceTemplate({ bill }: InvoiceTemplateProps) {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr style={{ borderBottom: "1px solid #dddddd" }}>
-                            <td style={{ padding: "10px 10px" }}>
+                        <tr>
+                            <td style={{ padding: "10px 10px", textAlign: "left", verticalAlign: "top", overflowWrap: "break-word" }}>
                                 <div style={{ fontWeight: "700", color: "#000000" }}>
                                     Internet Service Subscription
                                 </div>
@@ -374,12 +385,14 @@ export default function InvoiceTemplate({ bill }: InvoiceTemplateProps) {
                             style={{
                                 display: "flex",
                                 justifyContent: "space-between",
+                                alignItems: "center",
                                 padding: "8px 12px",
                                 borderTop: "2px solid #000000",
                                 backgroundColor: "#000000",
                                 color: "#ffffff",
                                 fontWeight: "800",
                                 fontSize: "12px",
+                                lineHeight: "1.3",
                             }}
                         >
                             <span>Total Amount</span>
@@ -475,6 +488,7 @@ function InvoiceRow({
                     fontWeight: "600",
                     width: "45%",
                     verticalAlign: "top",
+                    textAlign: "left",
                 }}
             >
                 {label}
@@ -501,9 +515,11 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
             style={{
                 display: "flex",
                 justifyContent: "space-between",
+                alignItems: "center",
                 padding: "6px 12px",
                 borderBottom: "1px solid #eeeeee",
                 fontSize: "10px",
+                lineHeight: "1.3",
                 color: "#333333",
             }}
         >
